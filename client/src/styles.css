@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+main { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+ul { list-style: none; padding: 0; }
+.stats, .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.stats strong { font-size: 1.5rem; }
+form, label { display: grid; gap: .5rem; }
+input, select, textarea, button { font: inherit; padding: .5rem; }
+form { margin-bottom: 2rem; }
+.row input { flex: 1; }
+button { cursor: pointer; }
+.list li { border-top: 1px solid #8886; padding: 1rem 0; overflow-wrap: anywhere; }
+.error { color: #d33; }
