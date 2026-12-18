@@ -63,6 +63,10 @@ export default function App() {
           <option value="">All statuses</option>
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
+        <select name="sort" aria-label="Sort applications" value={filters.sort} onChange={setFilter}>
+          <option value="" disabled>Newest</option>
+          <option value="deadline">Deadline</option>
+        </select>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
