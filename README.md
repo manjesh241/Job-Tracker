@@ -44,10 +44,10 @@ Open http://localhost:5173
 `npm test` in `server` checks validation, malformed input, invalid ids and unknown routes. It does not need a database.
 
 Manual database checklist (tick after you run it):
-- [ ] Create, then refresh: the record is still there
-- [ ] Edit and delete
-- [ ] Search, filter and counts
-- [ ] Stop the API: the page shows an error
+- [x] Create, then refresh: the record is still there
+- [x] Edit and delete
+- [x] Search, filter and counts
+- [x] Stop the API: the page shows an error
 
 ## Known limitations
 - No login: everyone sees the same data
