@@ -64,7 +64,7 @@ export default function App() {
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
         <select name="sort" aria-label="Sort applications" value={filters.sort} onChange={setFilter}>
-          <option value="" disabled>Newest</option>
+          <option value="">Newest</option>
           <option value="deadline">Deadline</option>
         </select>
       </div>
