@@ -8,7 +8,7 @@ export const STATUSES = ['Applied', 'Assessment', 'Interview', 'Offer', 'Rejecte
 export default function App() {
   const [items, setItems] = useState([]);
   const [counts, setCounts] = useState({});
-  const [filters, setFilters] = useState({ search: '', status: '' });
+  const [filters, setFilters] = useState({ search: '', status: '', sort: '' });
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);

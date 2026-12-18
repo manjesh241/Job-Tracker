@@ -12,14 +12,25 @@ const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const fail = (res, code, message) => res.status(code).json({ message });
 
 export async function list(req, res) {
-  const { status, search } = req.query;
+  const { status, search, sort } = req.query;
   const filter = {};
   if (STATUSES.includes(status)) filter.status = status;
   if (search) {
     const regex = new RegExp(escapeRegex(String(search)), 'i');
     filter.$or = [{ company: regex }, { role: regex }];
   }
-  res.json(await Application.find(filter).sort({ createdAt: -1 }));
+
+  if (sort === 'deadline') {
+    res.json(
+      await Application.aggregate([
+        { $match: filter },
+        { $addFields: { noDeadline: { $eq: ['$deadline', null] } } },
+        { $sort: { noDeadline: 1, deadline: 1, createdAt: -1 } },
+      ])
+    );
+  } else {
+    res.json(await Application.find(filter).sort({ createdAt: -1 }));
+  }
 }
 
 export async function stats(req, res) {
